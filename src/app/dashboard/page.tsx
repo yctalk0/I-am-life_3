@@ -1420,17 +1420,20 @@ affirmationText={dailyAffirmation}
 );
 };
 
+const DashboardPageWithSuspense = () => (
+    <Suspense fallback={<div>Loading...</div>}>
+      <DashboardPage />
+    </Suspense>
+);
+  
+export default DashboardPageWithSuspense;
+
 const DashboardPage = () => {
     const searchParams = useSearchParams();
     const initialTab = searchParams.get('tab');
   
-    return (
-        <ProtectedRoute>
-            <Suspense fallback={<div>Loading...</div>}>
-                <App initialTab={initialTab} />
-            </Suspense>
-        </ProtectedRoute>
-    );
+    return <App initialTab={initialTab} />;
 };
-  
-export default DashboardPage;
+
+
+    
