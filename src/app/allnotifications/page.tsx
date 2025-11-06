@@ -362,7 +362,7 @@ const App: React.FC = () => {
     <div className="bg-[#1a2634] min-h-screen text-white text-sm">
       {/* Navigation Bar */}
       <div className="fixed w-full top-0 z-50 bg-[#1a2634]/80 backdrop-blur-sm border-b border-[#2a3844]">
-        <div className="flex justify-between items-center px-4 py-3 mt-[calc(env(safe-area-inset-top)+10%)] pt-[calc(env(safe-area-inset-top)+1rem)]">
+        <div className="flex justify-between items-center px-4 py-2 mt-[calc(env(safe-area-inset-top))] pt-[calc(env(safe-area-inset-top)+0.5rem)]">
           <div className="flex items-center">
             <Link
               href="/"
@@ -522,7 +522,7 @@ const App: React.FC = () => {
         </div>
       </div>
       {/* Main Content */}
-      <div className="pt-[calc(3.5rem+10%)] pb-20 px-4 safe-area-inset-top">
+      <div className="pt-[calc(3rem+env(safe-area-inset-top))] pb-20 px-4 safe-area-inset-top">
         {/* Filter Options */}
         <div className="mb-5">
           {/* Read/Unread Tabs */}
