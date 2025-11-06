@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -26,9 +27,11 @@ const LoginPage: React.FC = () => {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
+    setError('');
     const provider = new GoogleAuthProvider();
 
     try {
@@ -46,6 +49,12 @@ const LoginPage: React.FC = () => {
         await signInWithRedirect(auth, provider);
         return;
       }
+      
+      if (error.code === 'auth/internal-error') {
+        setError('Google Sign-In failed. This can happen if the app\'s SHA-1 fingerprint is not configured in your Firebase project. Please check your Firebase console settings.');
+      } else {
+        setError(`Google Sign-In failed: ${error?.message || "Unknown error"}`);
+      }
 
       // Other unexpected errors
       console.error("🔥 Google Sign-In Failed:", {
@@ -55,8 +64,6 @@ const LoginPage: React.FC = () => {
         credential: GoogleAuthProvider.credentialFromError(error),
         fullError: error,
       });
-
-      alert(`Google Sign-In failed: ${error?.message || "Unknown error"}`);
       setGoogleLoading(false);
     }
   };
@@ -72,7 +79,7 @@ const LoginPage: React.FC = () => {
         }
       } catch (error: any) {
         console.error("❌ Error getting redirect result:", error);
-        alert(`Redirect login failed: ${error?.message || "Unknown error"}`);
+        setError(`Redirect login failed: ${error?.message || "Unknown error"}`);
       } finally {
         setGoogleLoading(false);
       }
@@ -111,6 +118,8 @@ const LoginPage: React.FC = () => {
           <h1 className="text-3xl font-bold">Welcome Back</h1>
           <p className="text-slate-400">Choose your login method</p>
         </div>
+
+        {error && <p className="text-red-500 text-sm mb-4 text-center">{error}</p>}
 
         <div className="space-y-4">
           <button
